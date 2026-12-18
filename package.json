@@ -1,0 +1,14 @@
+{
+  "name": "simple-outliner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test",
+    "check": "node --check server/index.js && node --check server/state.js && node --check public/tree.js && node --check public/app.js && node --check public/sw.js && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
