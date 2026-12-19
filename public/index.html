@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#4f46e5">
+    <title>Simple Outliner</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-row">
+        <h1>Simple Outliner</h1>
+        <div class="header-actions">
+          <button id="undo" type="button" title="Undo">Undo</button>
+          <button id="redo" type="button" title="Redo">Redo</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search items" aria-label="Search items">
+        <button id="add-root" type="button">Add item</button>
+      </div>
+      <div class="sync-row">
+        <input id="sync-token" type="password" placeholder="Sync token" aria-label="Sync token" autocomplete="off">
+        <button id="sync-now" type="button">Sync now</button>
+        <span id="sync-status" role="status">Saved locally</span>
+      </div>
+    </header>
+    <main id="outline" aria-label="Outline"></main>
+    <footer>Offline-first nested notes. Use a token over HTTPS when syncing.</footer>
+  </body>
+</html>

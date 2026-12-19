@@ -1,0 +1,278 @@
+:root {
+  color-scheme: light dark;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --text: #172033;
+  --muted: #64748b;
+  --border: #dbe2ea;
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --danger: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --surface: #172033;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+    --accent: #818cf8;
+    --accent-soft: #312e81;
+    --danger: #f87171;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  padding: 0.35rem 0.65rem;
+}
+
+button:hover,
+button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+input {
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.45rem 0.6rem;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.8rem max(1rem, calc((100vw - 60rem) / 2));
+}
+
+.header-row,
+.toolbar,
+.sync-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.header-row {
+  justify-content: space-between;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.toolbar {
+  margin-top: 0.7rem;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.sync-row {
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+
+.sync-row input {
+  width: min(16rem, 100%);
+}
+
+#sync-status {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#sync-status[data-state="dirty"] {
+  color: #b45309;
+}
+
+#sync-status[data-state="synced"] {
+  color: #15803d;
+}
+
+#sync-status[data-state="error"] {
+  color: var(--danger);
+}
+
+#outline {
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 1rem;
+}
+
+.node-item {
+  position: relative;
+}
+
+.node-row {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  display: flex;
+  gap: 0.35rem;
+  margin-left: calc(var(--depth, 0) * 1.4rem);
+  min-height: 2.5rem;
+  padding: 0.2rem 0.3rem;
+}
+
+.node-row:hover,
+.node-row:focus-within {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.node-row.drop-before {
+  border-top: 3px solid var(--accent);
+}
+
+.node-row.drop-after {
+  border-bottom: 3px solid var(--accent);
+}
+
+.node-row.drop-inside {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.node-row.dragging {
+  opacity: 0.45;
+}
+
+.drag-handle {
+  color: var(--muted);
+  cursor: grab;
+  user-select: none;
+}
+
+.toggle,
+.toggle-spacer {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 1.5rem;
+  justify-content: center;
+}
+
+.toggle {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  padding: 0;
+}
+
+.node-check {
+  flex: 0 0 auto;
+}
+
+.node-text {
+  background: transparent;
+  border: 1px solid transparent;
+  flex: 1;
+  min-width: 4rem;
+  padding: 0.25rem;
+}
+
+.node-text:hover,
+.node-text:focus {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.node-text.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.node-actions {
+  display: flex;
+  gap: 0.2rem;
+  opacity: 0;
+}
+
+.node-row:hover .node-actions,
+.node-row:focus-within .node-actions {
+  opacity: 1;
+}
+
+.node-actions button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  padding: 0.2rem 0.35rem;
+}
+
+.node-actions button[data-action="delete"]:hover {
+  color: var(--danger);
+}
+
+.empty {
+  color: var(--muted);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 1rem;
+}
+
+@media (max-width: 40rem) {
+  .node-actions {
+    opacity: 1;
+  }
+
+  .node-row {
+    flex-wrap: wrap;
+    margin-left: calc(var(--depth, 0) * 0.8rem);
+  }
+
+  .node-text {
+    flex-basis: calc(100% - 8rem);
+  }
+
+  .sync-row input {
+    width: 100%;
+  }
+}
